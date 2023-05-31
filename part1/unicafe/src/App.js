@@ -1,18 +1,34 @@
 import { useState } from 'react'
-const Statistics = ({good,bad,total}) => {
 
-  var average=0,positive=0;
 
+const Button=({handleButton,text})=>(<button onClick={handleButton}>{text}</button>);
+
+const Statistics = ({good,neutral,bad}) => {
+
+  var average=0, positive=0, total=0;
+  total = good+neutral+bad;
   average = (good-bad)/(total);
   positive = good*100/total;
-  return (
+
+  return(
     <div>
-      <div>all {total}</div>
-      <div>average {average}</div>
-      <div>positive {positive} %</div>
+      <StatisticLine text="good" value ={good} />
+      <StatisticLine text="neutral" value ={neutral} />
+      <StatisticLine text="bad" value ={bad} /> 
+      {total?
+      <>  
+        <div>all {total}</div>
+        <div>average {average}</div>
+        <div>positive {positive} %</div>
+      </>
+      :null
+      }
     </div>
   )
 }
+
+const StatisticLine=({text,value})=>(<div>{text} {value}</div>);
+
 const App = () => {
 
   const [good, setGood] = useState(0);
@@ -23,21 +39,14 @@ const App = () => {
     setVal(val+1);
   }
 
-  var total = good+neutral+bad;
-
   return (
     <div>
       <div>give feedback</div>
-      <div>
-        <button onClick={()=>handleClick(setGood,good)}>good</button>
-        <button onClick={()=>handleClick(setNeutral,neutral)}>neutral</button>
-        <button onClick={()=>handleClick(setBad,bad)}>bad</button>
-      </div>  
+      <Button handleButton={()=>handleClick(setGood,good)} text="good" />
+      <Button handleButton={()=>handleClick(setNeutral,neutral)} text="neutral" />
+      <Button handleButton={()=>handleClick(setBad,bad)} text="bad" />
       <div>statistics</div>
-      <div>good {good}</div>
-      <div>neutral {neutral}</div>
-      <div>bad {bad}</div>
-      {total?<Statistics good={good} bad={bad} total={total} />:null}
+      <Statistics good={good} neutral={neutral} bad={bad}/>
     </div>
   )
 }
