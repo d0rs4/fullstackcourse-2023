@@ -11,7 +11,7 @@ const Statistics = ({good,neutral,bad}) => {
   positive = good*100/total;
 
   return(
-    <>
+    <table>
       <StatisticLine text="good" value ={good} />
       <StatisticLine text="neutral" value ={neutral} />
       <StatisticLine text="bad" value ={bad} /> 
@@ -20,11 +20,11 @@ const Statistics = ({good,neutral,bad}) => {
       <StatisticLine text="average" value ={average} /> 
       <StatisticLine text="positive" value ={positive} /> </>
     :null}
-    </>
+    </table>
   )
 }
 
-const StatisticLine=({text,value})=>(<div>{text} {value} {text==="positive" ? "%" : null}</div>);
+const StatisticLine=({text,value})=>(<tr><td>{text}</td><td>{value} {text==="positive" ? "%" : null}</td></tr>);
 
 const App = () => {
 
