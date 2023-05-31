@@ -19,12 +19,12 @@ const Statistics = ({good,neutral,bad}) => {
       <StatisticLine text="all" value ={total} /> 
       <StatisticLine text="average" value ={average} /> 
       <StatisticLine text="positive" value ={positive} /> </>
-:null}
+    :null}
     </>
   )
 }
 
-const StatisticLine=({text,value})=>(<div>{text} {value}</div>);
+const StatisticLine=({text,value})=>(<div>{text} {value} {text==="positive" ? "%" : null}</div>);
 
 const App = () => {
 
