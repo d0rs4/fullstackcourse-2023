@@ -11,19 +11,16 @@ const Statistics = ({good,neutral,bad}) => {
   positive = good*100/total;
 
   return(
-    <div>
+    <>
       <StatisticLine text="good" value ={good} />
       <StatisticLine text="neutral" value ={neutral} />
       <StatisticLine text="bad" value ={bad} /> 
-      {total?
-      <>  
-        <div>all {total}</div>
-        <div>average {average}</div>
-        <div>positive {positive} %</div>
-      </>
-      :null
-      }
-    </div>
+      {total?<>
+      <StatisticLine text="all" value ={total} /> 
+      <StatisticLine text="average" value ={average} /> 
+      <StatisticLine text="positive" value ={positive} /> </>
+:null}
+    </>
   )
 }
 
