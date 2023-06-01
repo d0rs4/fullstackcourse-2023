@@ -21,12 +21,11 @@ const App = () => {
 
   return (
     <div>
-      <div>Anecdote of the day</div>
       <div>{anecdotes[selected]}</div>
       <div>has {points[selected]} votes</div>
       <button onClick={handleVote}>vote</button>
       <button onClick={randomAnecdote}>next anecdote</button>
-      <div>Anecdote with most votes</div>
+ 
     </div>
   )
 }
