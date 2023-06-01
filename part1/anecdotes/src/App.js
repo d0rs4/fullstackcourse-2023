@@ -14,18 +14,25 @@ const App = () => {
    
   const [selected, setSelected] = useState(0);
   const [points,setPoints]=useState(new Int32Array(8));
+
   const randomAnecdote=()=>setSelected(Math.round(Math.random()*(anecdotes.length-1)));
 
   const handleVote = () =>setPoints({ ...points, [selected]: points[selected] + 1 });
 
+  let pointsList = Object.values(points);
+  
+  let indexOfMax = pointsList.indexOf(Math.max(...pointsList));
 
   return (
     <div>
+      <div>Anecdote of the day</div>
       <div>{anecdotes[selected]}</div>
       <div>has {points[selected]} votes</div>
       <button onClick={handleVote}>vote</button>
       <button onClick={randomAnecdote}>next anecdote</button>
- 
+      <div>Anecdote with most votes</div>
+      <div>{anecdotes[indexOfMax]}</div>
+      <div>has {points[indexOfMax]} votes</div>
     </div>
   )
 }
