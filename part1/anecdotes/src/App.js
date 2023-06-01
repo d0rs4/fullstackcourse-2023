@@ -13,17 +13,20 @@ const App = () => {
   ]
    
   const [selected, setSelected] = useState(0);
-  const [points,setPoints]=useState({ 0:0, 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0 });
+  const [points,setPoints]=useState(new Int32Array(8));
   const randomAnecdote=()=>setSelected(Math.round(Math.random()*(anecdotes.length-1)));
 
   const handleVote = () =>setPoints({ ...points, [selected]: points[selected] + 1 });
 
+
   return (
     <div>
+      <div>Anecdote of the day</div>
       <div>{anecdotes[selected]}</div>
       <div>has {points[selected]} votes</div>
       <button onClick={handleVote}>vote</button>
       <button onClick={randomAnecdote}>next anecdote</button>
+      <div>Anecdote with most votes</div>
     </div>
   )
 }
