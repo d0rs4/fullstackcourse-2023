@@ -1,5 +1,11 @@
 const Header = ({ course }) => <h1>{course}</h1>;
 
+const Total = ({ parts }) => {
+  var total = 0;
+  parts.map((item) => (total += item.exercises));
+  return <p>total of {total} exercises</p>;
+};
+
 const Part = ({ part }) => (
   <p>
     {part.name} {part.exercises}
@@ -14,11 +20,12 @@ const Content = ({ parts }) => (
   </>
 );
 
-const Course = ({course}) => {
+const Course = ({ course }) => {
   return (
     <div>
       <Header course={course.name} />
       <Content parts={course.parts} />
+      <Total parts={course.parts} />
     </div>
   );
 };
