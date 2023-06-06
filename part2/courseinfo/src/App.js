@@ -1,8 +1,11 @@
 const Header = ({ course }) => <h1>{course}</h1>;
 
 const Total = ({ parts }) => {
-  var total = 0;
-  parts.map((item) => (total += item.exercises));
+  const initialValue = 0;
+  const total = parts.reduce((accumulator, item) => {
+    return accumulator + item.exercises;
+  }, initialValue);
+
   return <p>total of {total} exercises</p>;
 };
 
