@@ -6,14 +6,17 @@ const App = () => {
 
   const submitForm = (e) => {
     e.preventDefault();
-    setPersons([...persons,{name:newName}]);
-    setNewName('');
+    if (persons.find((item) => item.name === newName)) {
+      alert(`${newName} is already added to phonebook`);
+    } else {
+      setPersons([...persons, { name: newName }]);
+      setNewName("");
+    }
   };
 
   const handleChange = (e) => {
     e.preventDefault();
     setNewName(e.target.value);
-   
   };
 
   return (
@@ -28,7 +31,11 @@ const App = () => {
         </div>
       </form>
       <h2>Numbers</h2>
-      <div>{persons.map(item=><div key={item.name}>{item.name}</div>)}</div>
+      <div>
+        {persons.map((item) => (
+          <div key={item.name}>{item.name}</div>
+        ))}
+      </div>
     </div>
   );
 };
