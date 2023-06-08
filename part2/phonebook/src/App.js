@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Filter } from "./components/Filter";
+import { Persons } from "./components/Persons";
+import { PersonForm } from "./components/PersonForm";
 
 const App = () => {
   const [persons, setPersons] = useState([
@@ -17,7 +20,10 @@ const App = () => {
       alert(`${newName} is already added to phonebook`);
     } else {
       console.log(persons);
-      setPersons([...persons, { name: newName, number: newNumber ,id:persons.length+1}]);
+      setPersons([
+        ...persons,
+        { name: newName, number: newNumber, id: persons.length + 1 },
+      ]);
       setNewName("");
       setNewNumber("");
     }
@@ -34,40 +40,17 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <div>
-        filter shown with <input onChange={handleSearch} />
-      </div>
+      <Filter handleSearch={handleSearch} />
       <h2>add a new</h2>
-      <form onSubmit={submitForm}>
-        <div>
-          name:{" "}
-          <input onChange={(e) => setNewName(e.target.value)} value={newName} />
-        </div>
-        <div>
-          number:{" "}
-          <input
-            onChange={(e) => setNewNumber(e.target.value)}
-            value={newNumber}
-          />
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
-      <h2>Numbers</h2>
-      <div>
-        {searchResult
-          ? searchResult.map((item) => (
-              <div key={item.name}>
-                {item.name} {item.number}
-              </div>
-            ))
-          : persons.map((item) => (
-              <div key={item.name}>
-                {item.name} {item.number}
-              </div>
-            ))}
-      </div>
+      <PersonForm
+        submitForm={submitForm}
+        newName={newName}
+        setNewName={setNewName}
+        newNumber={newNumber}
+        setNewNumber={setNewNumber}
+      />
+      <h3>Numbers</h3>
+      <Persons searchResult={searchResult} persons={persons} />
     </div>
   );
 };
