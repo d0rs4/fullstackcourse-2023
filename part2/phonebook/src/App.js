@@ -17,7 +17,7 @@ const App = () => {
       alert(`${newName} is already added to phonebook`);
     } else {
       console.log(persons);
-      setPersons([...persons, { name: newName, number: newNumber }]);
+      setPersons([...persons, { name: newName, number: newNumber ,id:persons.length+1}]);
       setNewName("");
       setNewNumber("");
     }
