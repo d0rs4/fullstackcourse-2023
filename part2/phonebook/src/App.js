@@ -3,20 +3,18 @@ import { useState } from "react";
 const App = () => {
   const [persons, setPersons] = useState([{ name: "Arto Hellas" }]);
   const [newName, setNewName] = useState("");
+  const [newNumber, setNewNumber] = useState("");
 
   const submitForm = (e) => {
     e.preventDefault();
     if (persons.find((item) => item.name === newName)) {
       alert(`${newName} is already added to phonebook`);
     } else {
-      setPersons([...persons, { name: newName }]);
-      setNewName("");
+      console.log(persons);
+      setPersons([...persons, { name: newName, number:newNumber}]);
+      setNewName(""); 
+      setNewNumber("");
     }
-  };
-
-  const handleChange = (e) => {
-    e.preventDefault();
-    setNewName(e.target.value);
   };
 
   return (
@@ -24,8 +22,9 @@ const App = () => {
       <h2>Phonebook</h2>
       <form onSubmit={submitForm}>
         <div>
-          name: <input onChange={handleChange} value={newName} />
+          name: <input onChange={(e)=>setNewName(e.target.value)} value={newName} />
         </div>
+        <div>number: <input onChange={(e)=>setNewNumber(e.target.value)} value={newNumber}/></div>
         <div>
           <button type="submit">add</button>
         </div>
@@ -33,7 +32,7 @@ const App = () => {
       <h2>Numbers</h2>
       <div>
         {persons.map((item) => (
-          <div key={item.name}>{item.name}</div>
+          <div key={item.name}>{item.name} {item.number}</div>
         ))}
       </div>
     </div>
