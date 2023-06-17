@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Filter } from "./components/Filter";
 import { Persons } from "./components/Persons";
 import { PersonForm } from "./components/PersonForm";
-import axios from "axios";
-const baseUrl="http://localhost:3001/persons";
+import personService from "./services/persons";
 
 const App = () => {
   const [persons, setPersons] = useState([]);
@@ -16,33 +15,29 @@ const App = () => {
     if (persons.find((item) => item.name === newName)) {
       alert(`${newName} is already added to phonebook`);
     } else {
-     
-
-
-
-      axios.post(baseUrl,
-        
-        { name: newName, number: newNumber, id: persons.length + 1 },
-      ).then(res=>{
-
-
+      const newObject = {
+        name: newName,
+        number: newNumber,
+        id: persons.length + 1,
+      };
+      personService.create(newObject).then((res) => {
         setPersons([
           ...persons,
-          { name: res.data.name, number: res.data.number, id: persons.length + 1 },
+          {
+            name: res.data.name,
+            number: res.data.number,
+            id: persons.length + 1,
+          },
         ]);
         setNewName("");
         setNewNumber("");
       });
-
-     
     }
   };
 
-  useEffect(()=>{
-    axios.get(baseUrl).then(res=>{
-      setPersons(res.data);
-    })
-  },[])
+  useEffect(() => {
+    personService.getAll().then((res) => setPersons(res.data));
+  }, []);
 
   const handleSearch = (e) => {
     setSearchResult(
