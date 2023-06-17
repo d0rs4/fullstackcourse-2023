@@ -12,8 +12,13 @@ const App = () => {
 
   const submitForm = (e) => {
     e.preventDefault();
-    if (persons.find((item) => item.name === newName)) {
-      alert(`${newName} is already added to phonebook`);
+    if (persons.find((item) => (item.name === newName ? item.id : null))) {
+      const person = persons.find((p) => p.name === newName);
+      const changedPerson = { ...person, number: newNumber };
+      const id = person.id;
+      personService.update(id, changedPerson).then((res) => {
+        setPersons(persons.map((p) => (p.id !== id ? p : res.data)));
+      });
     } else {
       const newObject = {
         name: newName,
@@ -21,10 +26,7 @@ const App = () => {
         id: Math.random(),
       };
       personService.create(newObject).then((res) => {
-        setPersons([
-          ...persons,
-          newObject,
-        ]);
+        setPersons([...persons, newObject]);
         setNewName("");
         setNewNumber("");
       });
@@ -34,7 +36,6 @@ const App = () => {
   useEffect(() => {
     personService.getAll().then((res) => setPersons(res.data));
   }, []);
-
 
   const handleSearch = (e) => {
     setSearchResult(
@@ -57,7 +58,11 @@ const App = () => {
         setNewNumber={setNewNumber}
       />
       <h3>Numbers</h3>
-      <Persons searchResult={searchResult} persons={persons} setPersons={setPersons} />
+      <Persons
+        searchResult={searchResult}
+        persons={persons}
+        setPersons={setPersons}
+      />
     </div>
   );
 };
