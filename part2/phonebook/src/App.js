@@ -18,16 +18,12 @@ const App = () => {
       const newObject = {
         name: newName,
         number: newNumber,
-        id: persons.length + 1,
+        id: Math.random(),
       };
       personService.create(newObject).then((res) => {
         setPersons([
           ...persons,
-          {
-            name: res.data.name,
-            number: res.data.number,
-            id: persons.length + 1,
-          },
+          newObject,
         ]);
         setNewName("");
         setNewNumber("");
@@ -38,6 +34,7 @@ const App = () => {
   useEffect(() => {
     personService.getAll().then((res) => setPersons(res.data));
   }, []);
+
 
   const handleSearch = (e) => {
     setSearchResult(
@@ -60,7 +57,7 @@ const App = () => {
         setNewNumber={setNewNumber}
       />
       <h3>Numbers</h3>
-      <Persons searchResult={searchResult} persons={persons} />
+      <Persons searchResult={searchResult} persons={persons} setPersons={setPersons} />
     </div>
   );
 };
