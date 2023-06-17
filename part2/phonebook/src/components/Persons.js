@@ -1,4 +1,8 @@
+
 export const Persons = ({searchResult,persons}) => {
+
+
+
   return (
     <div>
       {searchResult
