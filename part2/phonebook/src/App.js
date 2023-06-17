@@ -18,6 +18,8 @@ const App = () => {
       const id = person.id;
       personService.update(id, changedPerson).then((res) => {
         setPersons(persons.map((p) => (p.id !== id ? p : res.data)));
+        setNewName("");
+        setNewNumber("");
       });
     } else {
       const newObject = {
