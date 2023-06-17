@@ -12,7 +12,7 @@ const App = () => {
 
   const submitForm = (e) => {
     e.preventDefault();
-    if (persons.find((item) => (item.name === newName ? item.id : null))) {
+    if (persons.find((p) => (p.name === newName))) {
       const person = persons.find((p) => p.name === newName);
       const changedPerson = { ...person, number: newNumber };
       const id = person.id;
