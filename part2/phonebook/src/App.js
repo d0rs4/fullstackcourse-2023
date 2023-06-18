@@ -3,12 +3,14 @@ import { Filter } from "./components/Filter";
 import { Persons } from "./components/Persons";
 import { PersonForm } from "./components/PersonForm";
 import personService from "./services/persons";
+import { ShowMessage } from "./components/ShowMessage.js";
 
 const App = () => {
   const [persons, setPersons] = useState([]);
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [searchResult, setSearchResult] = useState();
+  const [message,setMessage]=useState("");
 
   const submitForm = (e) => {
     e.preventDefault();
@@ -20,6 +22,11 @@ const App = () => {
         setPersons(persons.map((p) => (p.id !== id ? p : res.data)));
         setNewName("");
         setNewNumber("");
+        setMessage(`${newName}'s number is changed`);
+        setTimeout(()=>{
+          setMessage("");
+        },2000)
+        
       });
     } else {
       const newObject = {
@@ -31,6 +38,11 @@ const App = () => {
         setPersons([...persons, newObject]);
         setNewName("");
         setNewNumber("");
+        setMessage(`Added ${newName}`);
+        setTimeout(()=>{
+          setMessage("");
+        },2000)
+        
       });
     }
   };
@@ -50,6 +62,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      {message&&<ShowMessage message={message}/>}
       <Filter handleSearch={handleSearch} />
       <h2>add a new</h2>
       <PersonForm
