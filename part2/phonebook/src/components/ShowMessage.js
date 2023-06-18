@@ -1,6 +1,6 @@
 import '../index.css';
-export const ShowMessage=({message})=>{
+export const ShowMessage=({message,messageType})=>{
     return(
-        <div className='success'>{message}</div>
+        <div className={messageType}>{message}</div>
     )
 }

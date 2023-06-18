@@ -11,6 +11,7 @@ const App = () => {
   const [newNumber, setNewNumber] = useState("");
   const [searchResult, setSearchResult] = useState();
   const [message,setMessage]=useState("");
+  const [messageType,setMessageType]=useState("");
 
   const submitForm = (e) => {
     e.preventDefault();
@@ -23,11 +24,19 @@ const App = () => {
         setNewName("");
         setNewNumber("");
         setMessage(`${newName}'s number is changed`);
+        setMessageType("success");
         setTimeout(()=>{
           setMessage("");
         },2000)
         
-      });
+      }).catch(err=>{
+        setMessage(`information of ${newName} has already been removed from server`);
+        setMessageType("error");
+        setTimeout(()=>{
+          setMessage("");
+        },2000)
+      })
+      ;
     } else {
       const newObject = {
         name: newName,
@@ -39,6 +48,7 @@ const App = () => {
         setNewName("");
         setNewNumber("");
         setMessage(`Added ${newName}`);
+        setMessageType("success");
         setTimeout(()=>{
           setMessage("");
         },2000)
@@ -62,7 +72,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      {message&&<ShowMessage message={message}/>}
+      {message&&<ShowMessage message={message} messageType={messageType}/>}
       <Filter handleSearch={handleSearch} />
       <h2>add a new</h2>
       <PersonForm
