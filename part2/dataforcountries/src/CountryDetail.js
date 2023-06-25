@@ -1,10 +1,10 @@
 
 export const CountryDetail =({ country,countries,filteredCountries})=>{
 
-
+console.log(countries);
     return(
         <div>       
-
+            <div>{country.name&&country.name.common}</div>
             {country.capital&&<div>capital {country.capital.map(item=>item)}</div>}
             <div>area {country.area}</div>           
             <div>
