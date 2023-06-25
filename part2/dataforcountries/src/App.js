@@ -11,8 +11,11 @@ export const App =()=>{
     const [filteredCountriesLength,setFilteredCountriesLength]=useState(0);
     const [country,setCountry]=useState([]);
 
+    const[show,setShow]=useState(false);
+
     const handleChange=(event)=>{  
         setSearchCountry(event.target.value);
+        setShow(false);
     }
 
     useEffect(()=>{
@@ -51,7 +54,7 @@ export const App =()=>{
                 find countries
                 <input value={searchCountry} onChange={handleChange}/>
             </div>
-            {searchCountry&&<Display filteredCountriesLength={filteredCountriesLength} country={country} countries={countries} filteredCountries={filteredCountries}/>}
+            {searchCountry&&<Display filteredCountriesLength={filteredCountriesLength} country={country} countries={countries} filteredCountries={filteredCountries} setCountry={setCountry} show={show} setShow={setShow}/>}
         </div>
     )
 }
