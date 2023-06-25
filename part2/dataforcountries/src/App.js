@@ -23,10 +23,10 @@ export const App =()=>{
         })
       
 
-         setFilteredCountries(countriesName.filter(item=>item.startsWith(searchCountry)));
-        setFilteredCountriesLength(countriesName.filter(item=>item.startsWith(searchCountry)).length);
+         setFilteredCountries(countriesName.filter(item=>item.includes(searchCountry)));
+        setFilteredCountriesLength(countriesName.filter(item=>item.includes(searchCountry)).length);
         
-        if(countriesName.filter(item=>item.startsWith(searchCountry)).length===1){
+        if(countriesName.filter(item=>item.includes(searchCountry)).length===1){
       
             setCountry(countries.filter(item=>item.name.common===filteredCountries));
            
