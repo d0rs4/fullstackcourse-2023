@@ -9,7 +9,7 @@ export const CountryDetail =({ country,countries,filteredCountries})=>{
             <div>area {country.area}</div>           
             <div>
                 languages: 
-                <ul><li>{Object.values(countries.filter(item=>item.name.common===filteredCountries[0])[0].languages).map(item=>item)}</li></ul>
+                <ul>{Object.values(countries.filter(item=>item.name.common===filteredCountries[0])[0].languages).map(item=><li>{item}</li>)}</ul>
             </div>        
             
             {country.flags&&<img alt="flag" src={country.flags.png}/>}
