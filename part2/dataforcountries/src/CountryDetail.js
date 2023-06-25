@@ -1,15 +1,15 @@
 
-export const CountryDetail =({ specific,countries,filteredCountries})=>{
+export const CountryDetail =({ country,countries,filteredCountries})=>{
 
 
     return(
         <div>       
 
-            <div>{specific.capital?.map(item=>item)}</div>
-            <div>{specific.area}</div>           
+            <div>{country.capital?.map(item=>item)}</div>
+            <div>{country.area}</div>           
             <div>{Object.values(countries.filter(item=>item.name.common===filteredCountries[0])[0].languages).map(item=>item)}</div>        
             
-            <img alt="flag" src={specific.flags?.png}/>
+            <img alt="flag" src={country.flags?.png}/>
  
         </div>
     )

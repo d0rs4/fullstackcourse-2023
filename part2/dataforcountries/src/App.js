@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from 'axios';
-
 import { Display } from "./Display";
+
 export const App =()=>{
 
     const [searchCountry,setSearchCountry]=useState('');
@@ -9,7 +9,7 @@ export const App =()=>{
     const [countries,setCountries]=useState([]);
     const [filteredCountries,setFilteredCountries]=useState([]);
     const [filteredCountriesLength,setFilteredCountriesLength]=useState(0);
-    const [specific,setSpecific]=useState([]);
+    const [country,setCountry]=useState([]);
 
     const handleChange=(event)=>{  
         setSearchCountry(event.target.value);
@@ -28,7 +28,7 @@ export const App =()=>{
         
         if(countriesName.filter(item=>item.startsWith(searchCountry)).length===1){
       
-            setSpecific(countries.filter(item=>item.name.common===filteredCountries));
+            setCountry(countries.filter(item=>item.name.common===filteredCountries));
            
         }
     
@@ -38,14 +38,11 @@ export const App =()=>{
 
     useEffect(()=>{ 
         if(filteredCountriesLength===1){
-                setSpecific(countries.filter(item=>item.name.common===filteredCountries[0])[0]);
+                setCountry(countries.filter(item=>item.name.common===filteredCountries[0])[0]);
         }
 
     },[filteredCountriesLength===1])
 
-
-
-  
 
 
     return(
@@ -54,7 +51,7 @@ export const App =()=>{
                 find countries
                 <input value={searchCountry} onChange={handleChange}/>
             </div>
-            <Display filteredCountriesLength={filteredCountriesLength} specific={specific} countries={countries} filteredCountries={filteredCountries}/>
+            <Display filteredCountriesLength={filteredCountriesLength} country={country} countries={countries} filteredCountries={filteredCountries}/>
         </div>
     )
 }

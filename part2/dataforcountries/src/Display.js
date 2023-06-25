@@ -1,6 +1,6 @@
 import { CountryDetail } from "./CountryDetail"
 
-export const Display =({ specific,countries,filteredCountries,filteredCountriesLength})=>{
+export const Display =({ country,countries,filteredCountries,filteredCountriesLength})=>{
 
 
 
@@ -13,8 +13,8 @@ export const Display =({ specific,countries,filteredCountries,filteredCountriesL
             <div>{filteredCountriesLength>10 ? 'too many matches, specify another filter' : filteredCountries}</div>
 
             <div> 
-            {specific&&filteredCountriesLength===1?
-            <CountryDetail specific={specific} countries={countries} filteredCountries={filteredCountries}/>
+            {country&&filteredCountriesLength===1?
+            <CountryDetail country={country} countries={countries} filteredCountries={filteredCountries}/>
             :null}
             </div> 
  
