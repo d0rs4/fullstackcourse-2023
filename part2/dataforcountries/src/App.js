@@ -51,7 +51,7 @@ export const App =()=>{
                 find countries
                 <input value={searchCountry} onChange={handleChange}/>
             </div>
-            <Display filteredCountriesLength={filteredCountriesLength} country={country} countries={countries} filteredCountries={filteredCountries}/>
+            {searchCountry&&<Display filteredCountriesLength={filteredCountriesLength} country={country} countries={countries} filteredCountries={filteredCountries}/>}
         </div>
     )
 }
