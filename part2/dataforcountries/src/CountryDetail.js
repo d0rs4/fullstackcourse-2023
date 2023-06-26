@@ -16,7 +16,6 @@ useEffect(()=>{
 },[country.latlng])
 
 
-console.log(country);
 
 
     return(
